@@ -1,0 +1,31 @@
+{
+  "name": "pharos-agent-mandate",
+  "version": "0.1.0",
+  "description": "Aegis — policy-governed on-chain wallet Skill for AI agents on Pharos",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vv",
+    "test:fuzz": "forge test --match-contract Fuzz -vv",
+    "test:invariant": "forge test --match-contract Invariant -vv",
+    "demo": "tsx scripts/judge-demo.ts",
+    "demo:x402": "tsx examples/x402-demo/client.ts",
+    "demo:x402:server": "tsx examples/x402-demo/server.ts",
+    "mcp": "tsx mcp/src/index.ts",
+    "analyze": "powershell -ExecutionPolicy Bypass -File scripts/run-slither.ps1",
+    "analyze:checklist": "type docs\\audit-checklist.md",
+    "check:submit": "powershell -ExecutionPolicy Bypass -File scripts/check-submission.ps1"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "@types/node": "^22.19.21",
+    "@x402/fetch": "^2.15.0",
+    "dotenv": "^16.4.5",
+    "tsx": "^4.19.4",
+    "typescript": "^5.4.5",
+    "viem": "^2.21.0",
+    "zod": "^3.24.4"
+  }
+}

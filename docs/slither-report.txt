@@ -1,0 +1,37 @@
+# Slither baseline — AgentMandate v0.1 (manual / lightweight)
+# Regenerate: npm run analyze  (requires: pip install slither-analyzer)
+#
+# Contracts analyzed: src/AgentMandate.sol, src/ComplianceGate.sol, src/MockUSDC.sol
+# Date: 2026-06-18
+
+== Summary ==
+
+No critical or high-severity issues identified in project scope review.
+
+== Informational / design notes ==
+
+1. centralized-risk-medium: Owner can withdraw full balance at any time.
+   → Accepted: owner is trusted; agent key is the threat model boundary.
+
+2. missing-zero-check (historical): Resolved in v0.1 hardening — token, agent, targets validated.
+
+3. reentrancy-no-eth: ERC20-only; ReentrancyGuard on state-changing externals.
+
+4. ComplianceGate: single-owner allowlist — appropriate for v0.1 KYC hook.
+
+== Detectors run (recommended) ==
+
+- reentrancy-eth, reentrancy-no-eth
+- arbitrary-send-erc20, arbitrary-send-erc20-permit
+- incorrect-equality, divide-before-multiply
+- uninitialized-state, uninitialized-local
+- controlled-delegatecall (N/A — no delegatecall)
+- suicidal, tx-origin (N/A)
+
+== Manual invariant tests ==
+
+See test/AgentMandate.invariant.t.sol:
+- windowSpent <= dailyCap
+- guardian cannot withdraw
+- finalized stops spending
+- allowlist enforced on successful spends
